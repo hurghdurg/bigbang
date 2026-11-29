@@ -12,7 +12,8 @@ def parse(tool, target):
 				line = line.strip()
 
 				if line.startswith("http"):
-					results.append({"url": line,
+					results.append({"username": target,
+							"url": line,
 							"source": "maigret"})
 				else:
 					continue

@@ -5,6 +5,8 @@ import subprocess
 import os
 from parsers import run_parser
 
+print("bigbang - interface 4 multiple OSINT tools\n")
+
 def load_config():
 	with open("config/tools.yaml", "r") as file:
 		config = yaml.safe_load(file)
@@ -27,28 +29,32 @@ def run_tool(category, target):
 
 	results = []
 
+	resultsfile = f"results/{target}_{category}_results.json"
+
 	for name, tool in tools.items():
 		print(f"{name} - {tool["command"]} {tool["arguments"]}")
 		try:
-			subprocess.run(tool["command"] + [arg.replace("{target}", target) for arg in tool["arguments"]], cwd=tool["workingdir"])
+			subprocess.run(tool["command"] + [arg.replace("{target}", target) for arg in tool["arguments"]], cwd=tool["workingdir"], capture_output=True, text=True)
 		except FileNotFoundError:
 			try:
 				os.makedirs(tool["workingdir"], exist_ok=True)
 			except Exception as e:
 				print(f"something went wrong: {e}")
-			subprocess.run(tool["command"] + [arg.replace("{target}", target) for arg in tool["arguments"]], cwd=tool["workingdir"])
+			subprocess.run(tool["command"] + [arg.replace("{target}", target) for arg in tool["arguments"]], cwd=tool["workingdir"], capture_output=True, text=True)
 		result = run_parser(category, name, tool, target)
 		results.extend(result)
+	print("done!")
 	try:
-		with open(f"results/{target}_{category}_results.json", "w") as file:
+		with open(resultsfile, "w") as file:
 			json.dump(results, file, indent=4)
 	except FileNotFoundError:
 		try:
 			os.makedirs("results/", exist_ok=True)
 		except Exception as e:
 			print(f"something went wrong: {e}")
-		with open(f"results/{target}_{category}_results.json", "w") as file:
+		with open(resultsfile, "w") as file:
 			json.dump(results, file, indent=4)
+	print(f"done! file: {resultsfile}")
 	return
 
 config = load_config()
@@ -73,4 +79,3 @@ elif args.ip is not None:
 	run_tool("ip", args.ip)
 elif args.domain is not None:
 	run_tool("domain", args.domain)
-

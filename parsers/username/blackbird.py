@@ -13,6 +13,8 @@ def parse(tool, target):
 	for filepath in files:
 		with open(filepath, "r") as file:
 			data = json.load(file)
-		results.extend({"url": entry["url"], "source": "blackbird"} for entry in data)
+		results.extend({"username": target,
+				"url": entry["url"],
+				"source": "blackbird"} for entry in data)
 	return results
 

@@ -60,3 +60,20 @@ tools:
       ./tmp/
     outputdir:
       "reports/"
+
+  holehe:
+    enabled: true
+    categories:
+      email:
+        arguments:
+          - "--only-used"
+          - "--no-color"
+          - "--no-clear"
+          - "-C"
+          - "{target}"
+    command:
+      - /home/user/.local/bin/holehe
+    workingdir:
+      ./tmp/
+    outputdir:
+      "."
