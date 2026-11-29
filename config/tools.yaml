@@ -1,0 +1,62 @@
+tools:
+  sherlock:
+    enabled: false
+    categories:
+      username:
+        arguments:
+          - "--nsfw"
+          - "--timeout"
+          - "2"
+          - "{target}"
+    command:
+      - /usr/bin/sherlock
+    workingdir:
+      ./tmp/
+    outputdir:
+      ./tmp/
+
+  blackbird:
+    enabled: true
+    categories:
+      username:
+        arguments:
+          - "--username"
+          - "{target}"
+          - "--timeout"
+          - "2"
+          - "--json"
+      email:
+        arguments:
+          - "--email"
+          - "{target}"
+          - "--timeout"
+          - "2"
+          - "--json"
+    command:
+      - python3
+      - /tmp/blackbird/blackbird.py
+    workingdir:
+      /tmp/blackbird/
+    outputdir:
+      "results/"
+
+  maigret:
+    enabled: true
+    categories:
+      username:
+        arguments:
+          - "{target}"
+          - "--dns-resolver"
+          - "threaded"
+          - "-n"
+          - "10"
+          - "-T"
+          - "--no-recursion"
+          - "--timeout"
+          - "2"
+    command:
+      - /home/user/.local/bin/maigret
+    workingdir:
+      ./tmp/
+    outputdir:
+      "reports/"
