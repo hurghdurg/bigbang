@@ -77,3 +77,17 @@ tools:
       ./tmp/
     outputdir:
       "."
+
+  numearch:
+    enabled: true
+    categories:
+      phone:
+        arguments:
+          - "{target}"
+    command:
+      - python3
+      - /tmp/numearch/main.py
+    workingdir:
+      ./tmp/
+    outputdir:
+      "."
