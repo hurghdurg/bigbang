@@ -44,17 +44,20 @@ def run_tool(category, target):
 		result = run_parser(category, name, tool, target)
 		results.extend(result)
 	print("done!")
-	try:
-		with open(resultsfile, "w") as file:
-			json.dump(results, file, indent=4)
-	except FileNotFoundError:
+	if results:
 		try:
-			os.makedirs("results/", exist_ok=True)
-		except Exception as e:
-			print(f"something went wrong: {e}")
-		with open(resultsfile, "w") as file:
-			json.dump(results, file, indent=4)
-	print(f"done! file: {resultsfile}")
+			with open(resultsfile, "w") as file:
+				json.dump(results, file, indent=4)
+		except FileNotFoundError:
+			try:
+				os.makedirs("results/", exist_ok=True)
+			except Exception as e:
+				print(f"something went wrong: {e}")
+			with open(resultsfile, "w") as file:
+				json.dump(results, file, indent=4)
+		print(f"done! file: {resultsfile}")
+	else:
+		print("no results!")
 	return
 
 config = load_config()
