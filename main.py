@@ -69,8 +69,8 @@ scanoptions = parser.add_mutually_exclusive_group()
 scanoptions.add_argument("-u", "--username", help="search for usernames")
 scanoptions.add_argument("-e", "--email", help="search for emails")
 scanoptions.add_argument("-p", "--phone", help="search for phone numbers")
-scanoptions.add_argument("-i", "--ip", help="ip details")
-scanoptions.add_argument("-d", "--domain", help="domain details")
+#scanoptions.add_argument("-i", "--ip", help="ip details")
+#scanoptions.add_argument("-d", "--domain", help="domain details")
 
 args = parser.parse_args()
 
@@ -81,7 +81,7 @@ elif args.email is not None:
 	run_tool("email", args.email)
 elif args.phone is not None:
 	run_tool("phone", args.phone)
-elif args.ip is not None:
-	run_tool("ip", args.ip)
-elif args.domain is not None:
-	run_tool("domain", args.domain)
+#elif args.ip is not None:
+#	run_tool("ip", args.ip)
+#elif args.domain is not None:
+#	run_tool("domain", args.domain)
