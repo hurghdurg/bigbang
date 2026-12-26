@@ -1,3 +1,5 @@
+note: not touching this anymore cause it's like... half ai written.... archived..
+
 # bigbang
 a simple interface for multiple osint tools that outputs one json file
 
